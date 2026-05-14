@@ -1,0 +1,146 @@
+<form class="py-12 relative bg-slate-50 min-h-screen "
+    [formGroup]="_newUserForm.newUserFormGroup">
+    <div class="w-full max-w-3xl px-6 mx-auto">
+
+        <div class="text-center mb-10">
+            <h2 class="text-4xl font-bold text-slate-900">
+                {{ isEditMode() ? 'Editar Usuário' : 'Cadastrar Usuário' }}
+
+            </h2>
+            <p class="mt-3 text-slate-500 text-base leading-relaxed">
+                Gerencie acessos e permissões dos usuários da plataforma.</p>
+        </div>
+
+        <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-8">
+
+            <div class="mb-8">
+                <h4 class="text-xl font-semibold text-slate-900">
+                    Informações do Usuário
+                </h4>
+                <p class="text-sm text-slate-500 mt-1">Preencha os dados abaixo
+                    para criar um novo acesso.</p>
+            </div>
+
+            <div class="space-y-6">
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-slate-700">
+                        Nome do usuário
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="smith"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder-slate-400 
+                        focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500
+                        transition-all duration-200"
+                        formControlName="username">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-slate-700">
+                        Nome completo
+                    </label>
+
+                    <input
+                        type="text"
+                        placeholder="John Smith"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder-slate-400 
+                        focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500
+                        transition-all duration-200"
+                        formControlName="fullName">
+                </div>
+
+                <div class="flex flex-col gap-2">
+                    <label class="text-sm font-medium text-slate-700">
+                        Email
+                    </label>
+
+                    <input
+                        type="email"
+                        placeholder="johnsmith@gmail.com"
+                        class="w-full rounded-xl border border-slate-300 px-4 py-3 text-slate-900 placeholder-slate-400 
+                        focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500
+                        transition-all duration-200"
+                        formControlName="email">
+                </div>
+                <div class="flex flex-col gap-2">
+                    <label for="roleId"
+                        class="text-sm font-medium text-slate-700">
+                        Perfil do Usuário
+                    </label>
+                    <div class="relative">
+                        <select
+                            id="roleId"
+                            name="roleId"
+                            class="w-full appearance-none rounded-xl border border-slate-300 bg-white px-4 py-3 text-slate-900
+                            focus:outline-none focus:ring-4 focus:ring-emerald-100 focus:border-emerald-500
+                            transition-all duration-200 cursor-pointer"
+                            formControlName="roleId">
+                            <option value disabled selected>
+                                Selecione um perfil
+                            </option>
+                            <option value="1">ADMIN</option>
+                            <option value="2">USER</option>
+                        </select>
+
+                        <div
+                            class="pointer-events-none absolute inset-y-0 right-4 flex items-center text-slate-400">
+                            <svg
+                                class="w-5 h-5"
+                                fill="none"
+                                stroke="currentColor"
+                                viewBox="0 0 24 24">
+                                <path
+                                    stroke-linecap="round"
+                                    stroke-linejoin="round"
+                                    stroke-width="2"
+                                    d="M19 9l-7 7-7-7" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flex gap-4 pt-4">
+                    @if(isEditMode()) {
+                    <button
+                        class="w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700
+                            text-white font-semibold shadow-md hover:shadow-lg
+                            transition-all duration-300"
+                        (click)="updateAdmin()">
+                        Atualizar Usuário
+                    </button>
+                    }
+                    @else {
+                    <button
+                        class="w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700
+                            text-white font-semibold shadow-md hover:shadow-lg
+                            transition-all duration-300"
+                        (click)="register()">
+                        Cadastrar Usuário
+                    </button>
+                    }
+                    <button
+                        class="w-full sm:w-auto px-8 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700
+                            text-white font-semibold shadow-md hover:shadow-lg
+                            transition-all duration-300"
+                        routerLink="/manage-user">
+                        Voltar
+                    </button>
+
+                    @if(registerError()){
+                    <p class="text-sm font-medium text-red-500 text-center">
+                        {{registerError()}}
+                    </p>
+                    }@if(successMessage()) {
+                    <div
+                        class="mb-4 rounded-xl bg-emerald-100 px-4 py-3 text-emerald-700">
+                        {{ successMessage() }}
+                    </div>
+                    }
+                </div>
+
+            </div>
+        </div>
+    </div>
+</form>

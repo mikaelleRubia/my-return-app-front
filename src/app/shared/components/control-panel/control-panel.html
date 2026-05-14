@@ -1,0 +1,34 @@
+<div class="bg-gray-100 p-8 flex flex-col items-center min-h-screen">
+
+  <div class="justify-center text-center">
+
+    <h1 class="text-2xl font-bold text-gray-700 self-start mb-8 tracking-tight">
+      PAINEL DO SISTEMA (ACESSO MASTER)
+    </h1>
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-10">
+
+    <div
+      (click)="goToManageUsers()"
+      class="w-[400px] h-[450px] bg-[#2369a7] rounded-2xl shadow-2xl p-8 flex flex-col items-center justify-center text-center text-white cursor-pointer hover:bg-[#3d85c6] transition-all">
+      <div class="mb-6">
+        <lucide-icon [img]="Users" class="w-22 h-22"></lucide-icon>
+
+      </div>
+      <h2 class="text-2xl font-bold mb-2">1 - Gerenciar Usuários</h2>
+      <p class="text-blue-100">Criar, Editar, Excluir, Listar Usuários</p>
+    </div>
+
+    <div
+      class="w-[400px] h-[450px] bg-[#2369a7] rounded-2xl shadow-2xl p-8 flex flex-col items-center justify-center text-center text-white cursor-pointer hover:bg-[#3d85c6] transition-all">
+      <div class="mb-6">
+
+        <lucide-icon [img]="Monitor" class="w-22 h-22"></lucide-icon>
+      </div>
+      <h2 class="text-2xl font-bold mb-2">2 - Visão do Sistema</h2>
+      <p class="text-emerald-100">Acessar Tela Operacional Principal</p>
+    </div>
+
+  </div>
+</div>

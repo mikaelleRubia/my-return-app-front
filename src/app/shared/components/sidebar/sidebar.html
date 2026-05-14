@@ -1,0 +1,49 @@
+<div class="flex h-screen bg-gray-50 font-sans">
+    <aside
+        class="w-64 bg-[#0A192F] text-gray-400 flex flex-col border-r border-gray-800">
+        <!-- Logo Section -->
+        <div class="p-6 border-b flex gap-3 border-blue-900/50">
+            <!-- Ajustei o ícone para w-10 h-10 para acompanhar a fonte menor -->
+            <div class="bg-blue-500 rounded-lg w-10 h-10 flex-none flex items-center justify-center">
+                <lucide-icon [img]="Stethoscope" class="w-5 h-5 text-white"></lucide-icon>
+            </div>
+            
+            <div class="flex flex-col justify-center">
+                <!-- Alterado de text-xl para text-base ou text-sm -->
+                <h1 class="text-base font-bold leading-tight">Pacientes</h1>
+                <!-- Alterado para text-[10px] ou text-xs para o subtítulo -->
+                <p class="text-[11px] text-slate-400 font-normal leading-tight">Gestão de pacientes</p>
+            </div>
+        </div>
+
+        <!-- Navigation -->
+        <nav class="flex-1 px-4 py-6 space-y-1 overflow-y-auto">
+    
+            <p class="text-[10px] text-slate-500 font-bold uppercase tracking-widest ml-3 mb-2">menu</p>
+            
+            <a href="#" class="flex items-center gap-2 px-3 py-2.5 rounded-lg hover:bg-blue-600/20 hover:text-white transition-all">
+            <lucide-icon [img]="LayoutDashboard" class="w-4 h-4"></lucide-icon>
+            <span class="text-sm font-medium">Dashboard</span>
+            </a>
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2 hover:bg-gray-800 rounded-md transition-all">
+                <lucide-icon [img]="Bell" class="w-5 h-5"></lucide-icon>
+                <span class="text-sm font-medium">Adicionar usuários</span>
+            </a>
+
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2 hover:bg-gray-800 rounded-md transition-all">
+                <lucide-icon [img]="Bell" class="w-5 h-5"></lucide-icon>
+                <span class="text-sm font-medium">Alertas</span>
+            </a>
+
+            <a href="#"
+                class="flex items-center gap-3 px-3 py-2 hover:bg-gray-800 rounded-md transition-all">
+                <lucide-icon [img]="Bell" class="w-5 h-5"></lucide-icon>
+                <span class="text-sm font-medium">Relatórios</span>
+            </a>
+
+
+        </nav>
+    </aside>
+</div>

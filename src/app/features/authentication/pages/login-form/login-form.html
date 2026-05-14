@@ -1,0 +1,101 @@
+<!-- Formulário de Login do Usuário -->
+@let email = loginForm.email();
+@let password = loginForm.password();
+
+<div class="w-[450px] h-[500px] bg-white rounded-2xl shadow-xl p-12 flex flex-col justify-center space-y-8">
+
+    <div class="text-center space-y-2">
+        <p class="text-sm text-gray-400 font-medium">
+            Bem-vindo de volta
+        </p>
+
+        <h1 class="text-3xl font-bold text-[#1f3a5f]">
+            Acesse sua conta
+        </h1>
+
+        <p class="text-sm text-gray-500">
+            Entre com seu e-mail e senha
+        </p>
+    </div>
+
+    @if (registrationMessage()) {
+    <p
+        class="p-3 bg-green-100 text-green-700 rounded-xl text-sm font-semibold border border-green-200">
+        {{ registrationMessage() }}
+    </p>
+    }
+
+    <div class="space-y-5">
+
+        <div>
+            <div
+                class="flex items-center bg-white rounded-xl border border-gray-300 
+                focus-within:border-[#1f3a5f] focus-within:ring-2 
+                focus-within:ring-[#1f3a5f]/20 transition-all px-4 py-3">
+
+                <img src="images/email.svg"
+                    class="w-5 h-5 mr-3 opacity-60" />
+
+                <input
+                    [formField]="loginForm.email"
+                    placeholder="E-mail"
+                    type="email"
+                    class="bg-transparent outline-none text-gray-700 w-full placeholder-gray-400" />
+            </div>
+
+            @if(email.touched() && email.invalid()){
+            <p class="text-sm font-medium text-red-500 mt-2">
+                {{email.errors()[0].message}}
+            </p>
+            }
+        </div>
+
+        <div>
+            <div
+                class="flex items-center bg-white rounded-xl border border-gray-300 
+                focus-within:border-[#1f3a5f] focus-within:ring-2 
+                focus-within:ring-[#1f3a5f]/20 transition-all px-4 py-3">
+
+                <img src="images/password.svg"
+                    class="w-5 h-5 mr-3 opacity-60" />
+
+                <input
+                    [formField]="loginForm.password"
+                    placeholder="Senha"
+                    type="password"
+                    class="bg-transparent outline-none text-gray-700 w-full placeholder-gray-400" />
+            </div>
+
+            @if(password.touched() && password.invalid()){
+            <p class="text-sm font-medium text-red-500 mt-2">
+                {{password.errors()[0].message}}
+            </p>
+            }
+        </div>
+
+    </div>
+
+    <button
+        class="w-full bg-[#1f3a5f] hover:bg-[#162c47] 
+        text-white font-semibold py-3.5 rounded-xl 
+        transition-all duration-200 cursor-pointer shadow-md
+        hover:shadow-lg disabled:opacity-70 
+        disabled:cursor-not-allowed 
+        disabled:hover:bg-[#162c47]"
+        [disabled]="loginResource.isLoading() || loginForm().invalid()"
+        (click)="login()">
+
+        @if(loginResource.isLoading()){
+        Entrando...
+        } @else {
+        Login
+        }
+    </button>
+
+    @if(loginError()){
+    <p class="text-sm font-medium text-red-500 text-center">
+        {{loginError()}}
+    </p>
+    }
+
+</div>
